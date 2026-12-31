@@ -1,4 +1,5 @@
-{:deps {io.github.babashka/sci.nrepl
+{:paths ["bb"]
+ :deps {io.github.babashka/sci.nrepl
         #_{:local/root "../sci.nrepl"}
         {:git/sha "a47986d247f6b273fa831145506259e97a0d69ea"}
         io.github.babashka/http-server
@@ -9,7 +10,6 @@
  :tasks
  {:requires ([scittle.build :as build]
              [babashka.fs :as fs]
-             [cheshire.core :as json]
              [babashka.process :as p :refer [process]])
 
   clean {:doc "Start from clean slate."
@@ -54,27 +54,8 @@
                 (run! (fn [f] (fs/copy f "dist/dev" {:replace-existing true}))
                       (fs/glob "resources/public/js/dev" "*.{js,js.map}")))}
 
-  bump-version {:doc "Bumps package.json and pushes new git tag"
-                :task (do (shell "npm version patch")
-                          (shell "git push --atomic origin main"
-                                 (str "v" (:version (json/parse-string (slurp "package.json") true)))))}
-
-  npm-publish {:doc "Updates NPM ibrary"
-               :task (do (run 'dist)
-                         (run 'bump-version)
-                         (shell "npm publish"))}
-
-  replace-version {:doc "Ported from bash one-liners. Expects two versions.
-                         TODO: port to Clojure.
-                         TODO: skip changelog.md
-                         "
-                   :task
-                   (let [[prev next] *command-line-args*]
-                     (-> (process ["bash" "-c"
-                                   (format "rg %s --files-with-matches -g '!/CHANGELOG.md' | xargs sed -i '' 's/%s/%s/g'"
-                                           prev prev next)]
-                                  {:inherit true})
-                         p/check))}
+  publish {:doc "Publishes the version in package.json. Pass --bump to release a new patch version."
+           :exec-fn tasks/publish}
 
   gh-pages {:doc "Updates Github pages with new release build."
             :task (shell "script/release.clj")}}}
