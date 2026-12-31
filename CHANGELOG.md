@@ -9,6 +9,12 @@
 <!-- - Create Github release with updated links from `doc/links.md` -->
 <!-- - `bb gh-pages` -->
 
+## Unreleased
+
+- Fix [#151](https://github.com/babashka/scittle/issues/151): `or` and `and` return a quoted argument unevaluated, such as `(or nil 'foo)`
+- Bump SCI: throw "Can only recur from tail position" for `recur` in a call argument or an `if` test
+- Bump SCI: add `set-validator!` and `get-validator`
+
 ## v0.8.34 (2026-11-27)
 
 - Fix XML parsing error in Firefox if a script `src` is served without `Content-Type`
