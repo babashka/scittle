@@ -5,7 +5,7 @@
   io.github.babashka/sci
   #_{:local/root "../babashka/sci"}
   {:git/url "https://github.com/babashka/sci"
-   :git/sha "6a52138d9c722a3d2fc1cb12a84440eefa057e8f"}
+   :git/sha "b65b48194803d459b6fce3675f55c1fb70884345"}
   reagent/reagent {:mvn/version "1.2.0"}
   no.cjohansen/replicant {:mvn/version "2026.06.2"}
   re-frame/re-frame {:mvn/version "1.4.7"}
