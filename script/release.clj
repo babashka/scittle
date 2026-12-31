@@ -81,9 +81,12 @@
                  {:replace-existing true}))
       (fs/glob js-source-dir "scittle*.js"))
 
-(def with-gh-pages (partial shell {:dir "gh-pages"}))
+(defn with-gh-pages
+  ([cmd] (with-gh-pages {} cmd))
+  ([opts cmd] (shell (assoc opts :dir "gh-pages") cmd)))
 (with-gh-pages "git add .")
-(with-gh-pages "git commit -m 'update build'")
+(when-not (zero? (:exit (with-gh-pages {:continue true} "git diff --cached --quiet")))
+  (with-gh-pages "git commit -m 'update build'"))
 (with-gh-pages "git push origin gh-pages")
 
 nil

@@ -89,10 +89,9 @@ script/release.clj
 To create a new NPM release:
 
 - Prepare version `package.json`, except patch (if anything should change here)
-- Run `bb npm-publish`: this will compile, bump patch version, create tag and and push to npm and Github
-- `bb replace-version 0.6.16 0.8.34`
-- Create Github release with updated links from `doc/links.md`
-- `bb gh-pages`
+- Add the changes to `CHANGELOG.md` under `## Unreleased`
+- Run `bb publish --bump` to test, bump the patch version and publish to npm and Github
+- If a step fails, run `bb publish` to resume
 
 <!-- To upgrade examples: -->
 
