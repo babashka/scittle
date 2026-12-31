@@ -7,7 +7,7 @@
 <!-- - Run `bb publish --bump` -->
 <!-- - If a step fails, run `bb publish` to resume -->
 
-## Unreleased
+## v0.8.35 (2026-12-31)
 
 - Fix [#151](https://github.com/babashka/scittle/issues/151): `or` and `and` return a quoted argument unevaluated, such as `(or nil 'foo)`
 - Bump SCI: throw "Can only recur from tail position" for `recur` in a call argument or an `if` test
