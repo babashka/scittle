@@ -6,6 +6,7 @@
 
 <!-- - Run `bb publish --bump` -->
 <!-- - If a step fails, run `bb publish` to resume -->
+<!-- - Create the Github release with the printed notes -->
 
 ## v0.8.35 (2026-12-31)
 

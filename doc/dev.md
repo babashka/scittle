@@ -90,8 +90,9 @@ To create a new NPM release:
 
 - Prepare version `package.json`, except patch (if anything should change here)
 - Add the changes to `CHANGELOG.md` under `## Unreleased`
-- Run `bb publish --bump` to test, bump the patch version and publish to npm and Github
+- Run `bb publish --bump` to test, bump the patch version and publish to npm and Github pages
 - If a step fails, run `bb publish` to resume
+- Create the Github release with the printed notes
 
 <!-- To upgrade examples: -->
 

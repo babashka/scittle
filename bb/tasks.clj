@@ -43,7 +43,6 @@
   (shell "git fetch origin main")
   (check (ok? "git merge-base --is-ancestor origin/main HEAD") "main is behind origin/main")
   (check (ok? "npm whoami") "Not logged in to npm")
-  (check (ok? "gh auth status") "Not logged in to GitHub")
   (when bump
     (check (not (str/blank? (changelog-section (slurp "CHANGELOG.md") "## Unreleased")))
            "CHANGELOG.md has no entries under ## Unreleased")))
@@ -95,16 +94,16 @@
     (shell "git commit -m" (str "Update CDN links to scittle " version)))
   (shell "git push origin main"))
 
-(defn- github-release [version]
+(defn- print-release-notes [version]
   (let [tag (str "v" version)]
-    (when-not (ok? "gh release view" tag)
-      (shell {:in (str "## Links\n\n" (str/trim (slurp "doc/links.md"))
-                       "\n\n## Changes\n\n"
-                       (changelog-section (slurp "CHANGELOG.md") (str "## " tag)))}
-             "gh release create" tag "--verify-tag" "--title" tag "--notes-file" "-"))))
+    (println (str "\n## Links\n\n" (str/trim (slurp "doc/links.md"))
+                  "\n\n## Changes\n\n"
+                  (changelog-section (slurp "CHANGELOG.md") (str "## " tag))
+                  "\n\nCreate the GitHub release with these notes:\n"
+                  "https://github.com/babashka/scittle/releases/new?tag=" tag "&title=" tag))))
 
 (defn publish
-  "Publishes to npm, updates the CDN links, creates the GitHub release and updates GitHub pages.
+  "Publishes to npm, updates the CDN links and GitHub pages, and prints the GitHub release notes.
   Without --bump, resumes the release of the version in package.json."
   {:org.babashka/cli {:spec {:bump {:coerce :boolean
                                     :desc "Run the tests and release a new patch version"}}
@@ -119,5 +118,5 @@
       (npm-publish version)
       (wait-for-npm version))
     (update-links version)
-    (github-release version)
-    (run 'gh-pages)))
+    (run 'gh-pages)
+    (print-release-notes version)))
