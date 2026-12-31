@@ -101,7 +101,7 @@
       (shell {:in (str "## Links\n\n" (str/trim (slurp "doc/links.md"))
                        "\n\n## Changes\n\n"
                        (changelog-section (slurp "CHANGELOG.md") (str "## " tag)))}
-             "gh release create" tag "--verify-tag" "--title" tag "--notes-file -"))))
+             "gh release create" tag "--verify-tag" "--title" tag "--notes-file" "-"))))
 
 (defn publish
   "Publishes to npm, updates the CDN links, creates the GitHub release and updates GitHub pages.
